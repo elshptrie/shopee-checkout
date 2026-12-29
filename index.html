@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopee Checkout Study — Team 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#top"><span class="brand-symbol">s.</span><span>SHOPEE <i>CHECKOUT STUDY</i></span></a>
+    <nav class="main-nav">
+      <a class="current" href="#predict">Predictor</a>
+      <a href="#tree">Decision tree</a>
+      <a href="#rules">Rules</a>
+      <a href="#nlp">NLP analysis</a>
+    </nav>
+    <div class="header-meta">TEAM 02 <span class="meta-divider">/</span> FINAL PROJECT</div>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <div><p class="kicker">A small study of online shopping behaviour <span>— 2026</span></p>
+        <h1>What makes<br>someone <em>check out?</em></h1>
+        <p class="intro-text">An ID3 decision tree study of 60 Shopee survey responses, relating product need, store rating, promotions, shipping and review influence to the checkout decision.</p>
+        <a class="button" href="#predict">Try a prediction</a></div>
+      <div class="dataset">
+        <div class="dataset-head"><span>Survey responses (S1–S60)</span><strong>60</strong></div>
+        <div class="dots" role="img" aria-label="54 responses Yes, 6 responses No"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="split-stat"><div><strong>54</strong>Yes, checked out (90%)</div><div><strong>6</strong>No (10%)</div></div>
+        <p class="source-note">Each dot is one response, grouped by outcome.</p>
+      </div>
+    </section>
+    <section class="predict-layout" id="predict">
+      <div class="predict-copy">
+        <h2>Make a prediction.</h2>
+        <p>Select one value for each survey attribute. The tool checks the input against the team's ID3 rules, R1–R17.</p>
+        <div class="model-facts">
+          <div><span>ROOT ATTRIBUTE</span><strong>Need</strong></div>
+          <div><span>DECISION RULES</span><strong>17</strong></div>
+          <div><span>TRAINING ERROR</span><strong>6.7%</strong></div>
+        </div>
+      </div>
+      <div class="form-sheet">
+        <div class="sheet-heading"><span>RESPONDENT PROFILE</span><span>ALL FIELDS REQUIRED <b>*</b></span></div>
+        <form id="prediction-form">
+          <div class="form-grid">
+            <label class="field"><span class="field-name">Need <b>*</b></span><small>How badly the product is needed</small><select id="need" required><option value="">Choose an answer</option><option>Urgent</option><option>Nice to have</option><option>Impulse</option></select></label>
+            <label class="field"><span class="field-name">Store rating <b>*</b></span><small>The store's star rating</small><select id="rating" required><option value="">Choose an answer</option><option>4.8–5.0</option><option>4.5–4.7</option><option>Below 4.5</option></select></label>
+            <label class="field"><span class="field-name">Promo <b>*</b></span><small>The offer available at checkout</small><select id="promo" required><option value="">Choose an answer</option><option>Flash sale</option><option>Voucher</option><option>Cashback</option><option>Combination 2+ promos</option></select></label>
+            <label class="field"><span class="field-name">Shipping <b>*</b></span><small>The delivery cost</small><select id="shipping" required><option value="">Choose an answer</option><option>Free</option><option>Cheap</option><option>Expensive</option></select></label>
+            <label class="field full-field"><span class="field-name">Review influence <b>*</b></span><small>How much reviews affect the choice</small><select id="review" required><option value="">Choose an answer</option><option>Very</option><option>Fairly</option></select></label>
+          </div>
+          <div class="form-bottom"><p>Predictions follow the listed rules.<br>Unmatched combinations use the majority class.</p><div class="form-buttons"><button class="reset-button" type="reset" id="reset-button">Clear</button><button class="submit-button" type="submit">Run prediction </button></div></div>
+        </form>
+        <div class="result-panel" id="prediction-result" aria-live="polite" hidden>
+          <div class="result-top"><span>MODEL OUTPUT</span><span id="result-pill">YES</span></div>
+          <h3 id="result-title">YES — Checkout</h3>
+          <p id="result-description"></p>
+          <p id="result-rule"></p><ul id="result-why"></ul><a class="button" href="#tree">See the path in the tree</a>
+        </div>
+      </div>
+    </section>
+    <section class="tree-section" id="tree">
+      <div class="section-heading">
+        <div><h2>Start with Need.</h2></div>
+        <p>Need is the root attribute. Each branch narrows the respondent's profile until a rule produces a Yes or No outcome.</p>
+      </div>
+      <div class="root-node">Need</div>
+      <div class="tree-columns" id="tree-view"></div>
+      <p class="tree-caption">Generated from rules R1–R17. A value with no branch falls back to the majority class, Yes. After a prediction, its path is highlighted in orange.</p>
+    </section>
+    <section class="rules-section" id="rules">
+      <div class="section-heading">
+        <div><h2>The rulebook.</h2></div>
+        <p>Each rule contains the attribute conditions that must match. Search or filter the rules to inspect the model logic.</p>
+      </div>
+      <div class="rule-controls">
+        <label class="search-field"><input id="rule-search" type="search" placeholder="Find an attribute or rule..." aria-label="Search rules"></label>
+        <div class="filter-group"><button class="filter-button active" data-filter="all">All <b>17</b></button><button class="filter-button" data-filter="Yes">Yes <b>15</b></button><button class="filter-button" data-filter="No">No <b>2</b></button></div>
+      </div>
+      <div class="rules-table-wrap"><table class="rules-table"><thead><tr><th>RULE</th><th>CONDITIONS</th><th>DECISION</th></tr></thead><tbody id="rules-body"></tbody></table></div>
+      <div class="rules-foot"><span id="rules-count">Showing 17 rules</span><span>TEAM 2 · ID3 MODEL</span></div>
+    </section>
+    <section class="nlp-section" id="nlp">
+      <div><h2>What people say behind the choice.</h2></div>
+      <div class="nlp-copy"><p>The NLP module will analyse respondents' written reasons using the positive, negative, and stopword lists prepared in the team's spreadsheet.</p><span class="module-status">NLP INTEGRATION IN PROGRESS</span></div>
+    </section>
+  </main>
+
+  <footer><a class="wordmark footer-mark" href="#top"><span class="brand-symbol">s.</span><span>SHOPEE <i>CHECKOUT STUDY</i></span></a><span>TEAM 2 · FINAL PROJECT</span><span>AI FOR INFORMATION SYSTEMS</span></footer>
+  <script src="decision-tree.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
