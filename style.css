@@ -98,3 +98,59 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 .kicker{font:13px/1.6 "DM Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:24px}
 .kicker span{color:var(--deep)}
 @media(min-width:761px){.intro{grid-template-columns:1.25fr .75fr}}
+/* NLP MODULE - GRACE */
+
+.nlp-section {
+  align-items: start;
+}
+
+.nlp-copy p {
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+#nlp-input {
+  width: 100%;
+  padding: 14px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  resize: vertical;
+}
+
+.nlp-result {
+  margin-top: 24px;
+  padding: 24px;
+  border-left: 5px solid var(--node);
+  background: var(--paper);
+}
+
+.nlp-result h3 {
+  margin: 12px 0;
+  font-size: 32px;
+}
+
+.nlp-result p {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+.nlp-result.positive {
+  background: var(--yesbg);
+  border-color: var(--yes);
+  color: var(--yes);
+}
+
+.nlp-result.negative {
+  background: var(--nobg);
+  border-color: var(--no);
+  color: var(--no);
+}
+
+.nlp-result.neutral {
+  background: #edf0f3;
+  border-color: var(--node);
+  color: var(--node);
+}
