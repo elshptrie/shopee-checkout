@@ -85,14 +85,58 @@
       <div class="rules-table-wrap"><table class="rules-table"><thead><tr><th>RULE</th><th>CONDITIONS</th><th>DECISION</th></tr></thead><tbody id="rules-body"></tbody></table></div>
       <div class="rules-foot"><span id="rules-count">Showing 17 rules</span><span>TEAM 2 · ID3 MODEL</span></div>
     </section>
-    <section class="nlp-section" id="nlp">
-      <div><h2>What people say behind the choice.</h2></div>
-      <div class="nlp-copy"><p>The NLP module will analyse respondents' written reasons using the positive, negative, and stopword lists prepared in the team's spreadsheet.</p><span class="module-status">NLP INTEGRATION IN PROGRESS</span></div>
-    </section>
+   <section class="nlp-section" id="nlp">
+  <div class="nlp-copy">
+    <h2>What people say behind the choice.</h2>
+    <p>Analyse written reasons using lexicon-based Natural Language Processing (NLP).</p>
+    <p>Sentiment is analysed independently of the checkout prediction.</p>
+  </div>
+  <div class="form-sheet">
+    <form id="nlp-form">
+      <label class="field">
+        <span class="field-name">Why did you make this decision?</span>
+        <small>Enter your reason in Indonesian.</small>
+        <textarea id="nlp-input"
+          rows="5"
+          placeholder="Example: Barang sangat dibutuhkan"
+          required></textarea>
+      </label>
+      <div class="form-bottom">
+        <div class="form-buttons">
+          <button type="reset" class="reset-button">
+            Clear
+          </button>
+          <button type="submit" class="submit-button">
+            Analyze
+          </button>
+        </div>
+      </div>
+    </form>
+    <div id="nlp-result" class="nlp-result"
+      aria-live="polite" hidden>
+      <span>ANALYSIS RESULT</span>
+      <h3 id="nlp-sentiment"></h3>
+      <p>Positive words:
+        <strong id="nlp-positive"></strong>
+      </p>
+      <p>Negative words:
+        <strong id="nlp-negative"></strong>
+      </p>
+      <p>New factors:
+        <strong id="nlp-factors"></strong>
+      </p>
+      <p>Processed text:
+        <span id="nlp-processed"></span>
+      </p>
+      <p id="nlp-explanation"></p>
+    </div>
+  </div>
+   </section>
   </main>
 
   <footer><a class="wordmark footer-mark" href="#top"><span class="brand-symbol">s.</span><span>SHOPEE <i>CHECKOUT STUDY</i></span></a><span>TEAM 2 · FINAL PROJECT</span><span>AI FOR INFORMATION SYSTEMS</span></footer>
   <script src="decision-tree.js"></script>
-  <script src="app.js"></script>
+<script src="app.js"></script>
+<script src="nlp.js"></script>
 </body>
 </html>
